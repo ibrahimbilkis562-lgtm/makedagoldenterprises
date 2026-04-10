@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Services — Makedagold Enterprise</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .page-hero {
+      min-height: 50vh; display: flex; align-items: flex-end;
+      padding: 0 5% 80px;
+      background: linear-gradient(160deg, var(--black) 0%, var(--black-mid) 40%, var(--green) 100%);
+      position: relative; overflow: hidden;
+    }
+    .page-hero::before {
+      content: 'SERVICES'; position: absolute; right: 2%; bottom: -30px;
+      font-family: var(--font-display); font-size: 14rem; font-weight: 700;
+      color: rgba(255,255,255,0.025); line-height: 1; pointer-events: none; white-space: nowrap;
+    }
+    .page-hero-content { position: relative; z-index: 1; }
+    .page-breadcrumb { font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin-bottom: 20px; display: flex; align-items: center; gap: 8px; }
+    .page-hero-title { font-family: var(--font-display); font-size: clamp(3rem, 6vw, 6rem); font-weight: 300; color: var(--nude-light); line-height: 1.05; }
+    .page-hero-title em { font-style: italic; color: var(--gold-light); }
+
+    /* SERVICE DETAIL */
+    .service-detail {
+      display: grid; gap: 2px; margin-bottom: 2px;
+    }
+    .service-block {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 0; min-height: 480px;
+      overflow: hidden; position: relative;
+    }
+    .service-block:nth-child(even) .service-block-content { order: -1; }
+    .service-block-visual {
+      position: relative; overflow: hidden;
+      background: linear-gradient(135deg, var(--green) 0%, var(--black-mid) 100%);
+    }
+    .service-block-visual img { opacity: 0.6; transition: transform 0.6s ease; }
+    .service-block:hover .service-block-visual img { transform: scale(1.04); }
+    .service-block-num {
+      position: absolute; top: 30px; right: 30px;
+      font-family: var(--font-display); font-size: 5rem; font-weight: 700;
+      color: rgba(212,175,55,0.12); line-height: 1;
+    }
+    .service-block-content {
+      background: var(--black-soft); padding: 70px 60px;
+      display: flex; flex-direction: column; justify-content: center;
+      position: relative; overflow: hidden;
+    }
+    .service-block-content::before {
+      content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+      width: 3px; background: var(--gold);
+    }
+    .service-icon-large { font-size: 2.5rem; margin-bottom: 24px; }
+    .service-block-name {
+      font-family: var(--font-display); font-size: 2.2rem;
+      font-weight: 300; color: var(--nude-light); margin-bottom: 20px;
+      line-height: 1.15;
+    }
+    .service-block-desc {
+      font-size: 0.88rem; line-height: 1.9;
+      color: rgba(245,237,227,0.6); margin-bottom: 30px;
+    }
+    .service-features {
+      display: flex; flex-direction: column; gap: 10px; margin-bottom: 36px;
+    }
+    .service-feature {
+      display: flex; align-items: center; gap: 12px;
+      font-size: 0.78rem; color: rgba(245,237,227,0.7);
+    }
+    .service-feature::before {
+      content: '✦'; color: var(--gold); font-size: 0.6rem; flex-shrink: 0;
+    }
+
+    /* PRICING TEASER */
+    .pricing-section { background: var(--green); padding: 100px 5%; }
+    .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-top: 60px; }
+    .pricing-card {
+      background: var(--black); padding: 50px 36px;
+      position: relative; overflow: hidden;
+      transition: var(--transition);
+    }
+    .pricing-card.featured {
+      background: var(--black-mid);
+      border-top: 3px solid var(--gold);
+    }
+    .pricing-card.featured::before {
+      content: 'Most Popular';
+      position: absolute; top: 20px; right: 20px;
+      font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--black); background: var(--gold);
+      padding: 4px 12px;
+    }
+    .pricing-card:hover { transform: translateY(-6px); }
+    .pricing-tier { font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
+    .pricing-name { font-family: var(--font-display); font-size: 1.8rem; color: var(--nude-light); margin-bottom: 12px; }
+    .pricing-price { font-family: var(--font-display); font-size: 1.1rem; color: var(--gold-light); margin-bottom: 8px; }
+    .pricing-note { font-size: 0.72rem; color: rgba(245,237,227,0.4); margin-bottom: 32px; }
+    .pricing-features { display: flex; flex-direction: column; gap: 12px; margin-bottom: 36px; }
+    .pricing-feature { display: flex; align-items: center; gap: 10px; font-size: 0.78rem; color: rgba(245,237,227,0.65); }
+    .pricing-feature::before { content: '—'; color: var(--gold); }
+
+    @media (max-width: 1024px) {
+      .service-block { grid-template-columns: 1fr; min-height: auto; }
+      .service-block:nth-child(even) .service-block-content { order: 0; }
+      .service-block-visual { min-height: 300px; }
+      .pricing-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .service-block-content { padding: 40px 30px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="preloader-root"></div>
+  <div id="cursor-root"></div>
+  <div id="nav-root"></div>
+
+  <main class="page-wrap" style="padding-top:0">
+
+    <div class="page-hero">
+      <div class="page-hero-content">
+        <div class="page-breadcrumb">
+          <a href="index.html">Home</a> <span>/</span> <span style="color:var(--nude-light)">Services</span>
+        </div>
+        <h1 class="page-hero-title">
+          Exceptional Solutions.<br>Every <em>Industry.</em>
+        </h1>
+      </div>
+    </div>
+
+    <section style="background:var(--black);padding:60px 5%;text-align:center">
+      <p style="font-family:var(--font-display);font-size:1.5rem;font-weight:300;color:rgba(245,237,227,0.7);max-width:700px;margin:0 auto;line-height:1.6;font-style:italic">
+        "Six industries. One standard. We bring the same commitment to excellence whether we're crafting your brand identity or your dining table."
+      </p>
+    </section>
+
+    <!-- SERVICE BLOCKS -->
+    <div class="service-detail">
+
+      <!-- 01 -->
+      <div class="service-block">
+        <div class="service-block-visual">
+          <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=800&q=80" alt="Creative Design & Branding" style="width:100%;height:100%;object-fit:cover" onerror="this.parentNode.style.background='linear-gradient(135deg,#2D4A3E,#1A1A1A)'">
+          <div class="service-block-num">01</div>
+        </div>
+        <div class="service-block-content reveal-right">
+          <div class="service-icon-large">✦</div>
+          <h2 class="service-block-name">Creative Design<br>& Branding</h2>
+          <p class="service-block-desc">
+            Your brand is the first impression the world receives of your business. We make sure it is unforgettable. From logo creation to complete visual identity systems, we craft brand experiences that resonate, communicate authority, and command premium positioning.
+          </p>
+          <div class="service-features">
+            <div class="service-feature">Logo design & brand identity systems</div>
+            <div class="service-feature">Brand strategy & positioning</div>
+            <div class="service-feature">Marketing materials & collateral</div>
+            <div class="service-feature">Social media visual direction</div>
+            <div class="service-feature">Website design & digital presence</div>
+          </div>
+          <a href="payment.html" class="btn btn-gold">
+            <span>Book This Service</span><span class="btn-arrow">→</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 02 -->
+      <div class="service-block">
+        <div class="service-block-visual">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&q=80" alt="Business Solutions" style="width:100%;height:100%;object-fit:cover" onerror="this.parentNode.style.background='linear-gradient(135deg,#2D4A3E,#0A0A0A)'">
+          <div class="service-block-num">02</div>
+        </div>
+        <div class="service-block-content reveal-left">
+          <div class="service-icon-large">◈</div>
+          <h2 class="service-block-name">Business<br>Solutions</h2>
+          <p class="service-block-desc">
+            We go beyond consultancy. We become embedded partners in your growth journey. From startup strategy to enterprise transformation, our business solutions are designed to create clarity, momentum, and sustainable competitive advantage.
+          </p>
+          <div class="service-features">
+            <div class="service-feature">Business strategy & planning</div>
+            <div class="service-feature">IT & cybersecurity consulting</div>
+            <div class="service-feature">Digital transformation roadmaps</div>
+            <div class="service-feature">Operations & process optimisation</div>
+            <div class="service-feature">Web development & software solutions</div>
+          </div>
+          <a href="payment.html" class="btn btn-gold">
+            <span>Book This Service</span><span class="btn-arrow">→</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 03 -->
+      <div class="service-block">
+        <div class="service-block-visual">
+          <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=800&q=80" alt="Interior Design & Resin Art" style="width:100%;height:100%;object-fit:cover" onerror="this.parentNode.style.background='linear-gradient(135deg,#4A7C68,#1A1A1A)'">
+          <div class="service-block-num">03</div>
+        </div>
+        <div class="service-block-content reveal-right">
+          <div class="service-icon-large">⬡</div>
+          <h2 class="service-block-name">Interior Design<br>& Resin Art</h2>
+          <p class="service-block-desc">
+            A space should tell a story. We design interiors that balance functionality with breathtaking beauty, and create bespoke resin art pieces that become the soul of any room. Every space we touch becomes a sanctuary of intention and elegance.
+          </p>
+          <div class="service-features">
+            <div class="service-feature">Residential & commercial interiors</div>
+            <div class="service-feature">Custom resin art & furniture pieces</div>
+            <div class="service-feature">Space planning & concept design</div>
+            <div class="service-feature">Materials sourcing & procurement</div>
+            <div class="service-feature">3D visualisation & mood boarding</div>
+          </div>
+          <a href="payment.html" class="btn btn-gold">
+            <span>Book This Service</span><span class="btn-arrow">→</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 04 -->
+      <div class="service-block">
+        <div class="service-block-visual">
+          <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=800&q=80" alt="Beauty & Cosmetics" style="width:100%;height:100%;object-fit:cover" onerror="this.parentNode.style.background='linear-gradient(135deg,#C9A98A,#1A1A1A)'">
+          <div class="service-block-num">04</div>
+        </div>
+        <div class="service-block-content reveal-left">
+          <div class="service-icon-large">❋</div>
+          <h2 class="service-block-name">Beauty &<br>Cosmetics</h2>
+          <p class="service-block-desc">
+            Beauty is not a mask — it is an expression of identity. Our cosmetics line and beauty services celebrate every complexion, every tone, every feature. Led by our CEO's expertise as a certified cosmetologist, we offer premium products and services that honour your natural beauty.
+          </p>
+          <div class="service-features">
+            <div class="service-feature">Premium skincare & beauty formulations</div>
+            <div class="service-feature">Professional makeup services</div>
+            <div class="service-feature">Hair care & styling</div>
+            <div class="service-feature">Beauty brand development</div>
+            <div class="service-feature">Cosmetic consultations</div>
+          </div>
+          <a href="payment.html" class="btn btn-gold">
+            <span>Book This Service</span><span class="btn-arrow">→</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 05 -->
+      <div class="service-block">
+        <div class="service-block-visual">
+          <img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=800&q=80" alt="Fashion & Atelier" style="width:100%;height:100%;object-fit:cover" onerror="this.parentNode.style.background='linear-gradient(135deg,#2D4A3E,#0A0A0A)'">
+          <div class="service-block-num">05</div>
+        </div>
+        <div class="service-block-content reveal-right">
+          <div class="service-icon-large">◇</div>
+          <h2 class="service-block-name">Fashion &<br>Atelier</h2>
+          <p class="service-block-desc">
+            Fashion is the language of identity. Our atelier creates bespoke pieces that are the intersection of African heritage and global luxury — tailored to your body, your story, and your vision. Every stitch is intentional. Every silhouette, precise.
+          </p>
+          <div class="service-features">
+            <div class="service-feature">Bespoke couture design & tailoring</div>
+            <div class="service-feature">Ready-to-wear collections</div>
+            <div class="service-feature">Corporate & occasion wear</div>
+            <div class="service-feature">Fashion brand consulting</div>
+            <div class="service-feature">Fabric sourcing & design direction</div>
+          </div>
+          <a href="payment.html" class="btn btn-gold">
+            <span>Book This Service</span><span class="btn-arrow">→</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 06 -->
+      <div class="service-block">
+        <div class="service-block-visual">
+          <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=800&q=80" alt="Tomato Paste Manufacturing" style="width:100%;height:100%;object-fit:cover" onerror="this.parentNode.style.background='linear-gradient(135deg,#8B2222,#1A1A1A)'">
+          <div class="service-block-num">06</div>
+        </div>
+        <div class="service-block-content reveal-left">
+          <div class="service-icon-large">◉</div>
+          <h2 class="service-block-name">Tomato Paste<br>Manufacturing</h2>
+          <p class="service-block-desc">
+            Quality doesn't stop at aesthetics. Our tomato paste is produced under strict quality controls, using premium-grade tomatoes to deliver a product that is rich, pure, and ready for kitchens that refuse to compromise. Excellence from the farm to your table.
+          </p>
+          <div class="service-features">
+            <div class="service-feature">Premium-grade tomato paste production</div>
+            <div class="service-feature">Wholesale & retail supply</div>
+            <div class="service-feature">Private label manufacturing</div>
+            <div class="service-feature">Quality-certified production processes</div>
+            <div class="service-feature">Custom packaging & branding solutions</div>
+          </div>
+          <a href="contact.html" class="btn btn-gold">
+            <span>Enquire for Bulk Orders</span><span class="btn-arrow">→</span>
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- PRICING TEASER -->
+    <div class="pricing-section">
+      <div class="reveal" style="text-align:center">
+        <div class="section-label" style="justify-content:center">Investment</div>
+        <h2 class="section-title" style="text-align:center">Service <em>Packages</em></h2>
+        <p class="section-subtitle" style="text-align:center;margin:0 auto">
+          Every project is unique. Below are our starting tiers — full custom quotes available on request.
+        </p>
+      </div>
+      <div class="pricing-grid stagger">
+        <div class="pricing-card reveal">
+          <div class="pricing-tier">Starter</div>
+          <div class="pricing-name">Essentials</div>
+          <div class="pricing-price">From ₦150,000</div>
+          <div class="pricing-note">Perfect for startups & solo entrepreneurs</div>
+          <div class="pricing-features">
+            <div class="pricing-feature">Logo & basic brand identity</div>
+            <div class="pricing-feature">1 creative service</div>
+            <div class="pricing-feature">2 revision rounds</div>
+            <div class="pricing-feature">Email support</div>
+          </div>
+          <a href="payment.html" class="btn btn-outline" style="width:100%;justify-content:center">
+            <span>Get Started</span>
+          </a>
+        </div>
+        <div class="pricing-card featured reveal">
+          <div class="pricing-tier">Premium</div>
+          <div class="pricing-name">Signature</div>
+          <div class="pricing-price">From ₦450,000</div>
+          <div class="pricing-note">Ideal for growing businesses</div>
+          <div class="pricing-features">
+            <div class="pricing-feature">Full brand identity system</div>
+            <div class="pricing-feature">Up to 3 services included</div>
+            <div class="pricing-feature">Unlimited revisions</div>
+            <div class="pricing-feature">Priority support & dedicated manager</div>
+            <div class="pricing-feature">Strategy consultation included</div>
+          </div>
+          <a href="payment.html" class="btn btn-gold" style="width:100%;justify-content:center">
+            <span>Book Now</span><span class="btn-arrow">→</span>
+          </a>
+        </div>
+        <div class="pricing-card reveal">
+          <div class="pricing-tier">Enterprise</div>
+          <div class="pricing-name">Legacy</div>
+          <div class="pricing-price">Custom Quote</div>
+          <div class="pricing-note">For established corporations & multi-project needs</div>
+          <div class="pricing-features">
+            <div class="pricing-feature">All services available</div>
+            <div class="pricing-feature">Dedicated account team</div>
+            <div class="pricing-feature">Retainer & ongoing support</div>
+            <div class="pricing-feature">Executive-level consultation</div>
+            <div class="pricing-feature">Custom SLA agreement</div>
+          </div>
+          <a href="contact.html" class="btn btn-outline" style="width:100%;justify-content:center">
+            <span>Contact Us</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <div id="footer-root"></div>
+  <div id="chatbot-root"></div>
+  <script src="js/components.js"></script>
+  <script>
+    document.getElementById('preloader-root').innerHTML = renderPreloader();
+    document.getElementById('cursor-root').innerHTML = renderCursor();
+    document.getElementById('nav-root').innerHTML = renderNav('services.html');
+    document.getElementById('footer-root').innerHTML = renderFooter();
+    document.getElementById('chatbot-root').innerHTML = renderChatbot();
+  </script>
+  <script src="js/main.js"></script>
+</body>
+</html>

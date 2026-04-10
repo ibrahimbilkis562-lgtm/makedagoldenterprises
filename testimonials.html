@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Testimonials — Makedagold Enterprise</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .page-hero {
+      min-height: 45vh; display: flex; align-items: flex-end;
+      padding: 0 5% 80px;
+      background: linear-gradient(135deg, var(--black) 0%, var(--green) 60%, var(--black) 100%);
+      position: relative; overflow: hidden;
+    }
+    .page-hero-content { position: relative; z-index: 1; }
+    .page-breadcrumb { font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin-bottom: 20px; display: flex; align-items: center; gap: 8px; }
+    .page-hero-title { font-family: var(--font-display); font-size: clamp(3rem, 6vw, 6rem); font-weight: 300; color: var(--nude-light); line-height: 1.05; }
+    .page-hero-title em { font-style: italic; color: var(--gold-light); }
+
+    /* FEATURED TESTIMONIAL */
+    .featured-testimonial {
+      background: var(--black-soft); padding: 100px 5%;
+      text-align: center;
+    }
+    .quote-mark {
+      font-family: var(--font-display); font-size: 10rem;
+      color: rgba(184,150,46,0.1); line-height: 0.5;
+      margin-bottom: 30px; display: block;
+    }
+    .featured-quote {
+      font-family: var(--font-display);
+      font-size: clamp(1.4rem, 3vw, 2.4rem);
+      font-weight: 300; font-style: italic;
+      color: var(--nude-light); line-height: 1.5;
+      max-width: 900px; margin: 0 auto 40px;
+    }
+    .featured-author-img {
+      width: 72px; height: 72px; border-radius: 50%;
+      margin: 0 auto 16px; overflow: hidden;
+      border: 2px solid var(--gold);
+      background: var(--green);
+    }
+    .featured-author-img img { width: 100%; height: 100%; object-fit: cover; }
+    .featured-author-name {
+      font-family: var(--font-display); font-size: 1.1rem; color: var(--nude-light);
+    }
+    .featured-author-role {
+      font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--gold); margin-top: 6px;
+    }
+    .stars { color: var(--gold-light); font-size: 0.9rem; letter-spacing: 4px; margin-top: 8px; }
+
+    /* TESTIMONIALS GRID */
+    .testimonials-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+      background: var(--black); padding: 0;
+    }
+    .testimonial-card {
+      background: var(--black-soft); padding: 50px 40px;
+      border-bottom: 2px solid transparent;
+      transition: var(--transition);
+      position: relative;
+    }
+    .testimonial-card::before {
+      content: '"'; position: absolute; top: 20px; right: 24px;
+      font-family: var(--font-display); font-size: 6rem;
+      color: rgba(184,150,46,0.06); line-height: 1;
+    }
+    .testimonial-card:hover {
+      border-bottom-color: var(--gold);
+      background: var(--black-mid);
+    }
+    .tc-stars { color: var(--gold-light); font-size: 0.75rem; letter-spacing: 3px; margin-bottom: 20px; }
+    .tc-quote {
+      font-family: var(--font-display); font-size: 1.05rem; font-weight: 300;
+      font-style: italic; color: var(--nude-light); line-height: 1.7;
+      margin-bottom: 32px;
+    }
+    .tc-author { display: flex; align-items: center; gap: 14px; }
+    .tc-avatar {
+      width: 48px; height: 48px; border-radius: 50%;
+      background: var(--green); overflow: hidden;
+      border: 1px solid rgba(184,150,46,0.3); flex-shrink: 0;
+    }
+    .tc-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .tc-name { font-size: 0.88rem; font-weight: 500; color: var(--nude-light); }
+    .tc-role { font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-top: 4px; }
+    .tc-service {
+      position: absolute; top: 24px; left: 24px;
+      font-size: 0.55rem; letter-spacing: 0.2em; text-transform: uppercase;
+      padding: 4px 10px; border: 1px solid rgba(184,150,46,0.3);
+      color: var(--gold);
+    }
+
+    /* VIDEO / PRESS SECTION */
+    .press-section {
+      background: var(--green); padding: 80px 5%;
+    }
+    .press-logos {
+      display: flex; align-items: center; justify-content: center;
+      flex-wrap: wrap; gap: 40px; margin-top: 40px;
+    }
+    .press-logo {
+      padding: 16px 32px;
+      border: 1px solid rgba(245,237,227,0.15);
+      font-family: var(--font-display); font-size: 1.1rem;
+      font-weight: 400; color: rgba(245,237,227,0.4);
+      letter-spacing: 0.1em; transition: var(--transition);
+    }
+    .press-logo:hover { border-color: var(--gold); color: var(--gold-light); }
+
+    /* RATING OVERVIEW */
+    .rating-overview {
+      background: var(--black); padding: 80px 5%;
+      display: grid; grid-template-columns: 300px 1fr; gap: 80px; align-items: center;
+    }
+    .overall-rating { text-align: center; }
+    .rating-num {
+      font-family: var(--font-display); font-size: 7rem; font-weight: 300;
+      color: var(--gold-light); line-height: 1;
+    }
+    .rating-label { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(245,237,227,0.4); margin-top: 8px; }
+    .rating-total { font-size: 0.8rem; color: rgba(245,237,227,0.4); margin-top: 8px; }
+    .rating-bars { display: flex; flex-direction: column; gap: 12px; }
+    .rating-bar-row { display: grid; grid-template-columns: 60px 1fr 40px; align-items: center; gap: 16px; }
+    .rating-bar-label { font-size: 0.75rem; color: rgba(245,237,227,0.6); }
+    .rating-bar-track { height: 4px; background: rgba(255,255,255,0.08); border-radius: 2px; overflow: hidden; }
+    .rating-bar-fill { height: 100%; background: var(--gold); border-radius: 2px; transition: width 1s ease; }
+    .rating-bar-num { font-size: 0.75rem; color: var(--gold); text-align: right; }
+
+    @media (max-width: 1024px) {
+      .testimonials-grid { grid-template-columns: repeat(2, 1fr); }
+      .rating-overview { grid-template-columns: 1fr; gap: 40px; }
+    }
+    @media (max-width: 768px) {
+      .testimonials-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div id="preloader-root"></div>
+  <div id="cursor-root"></div>
+  <div id="nav-root"></div>
+
+  <main class="page-wrap" style="padding-top:0">
+
+    <div class="page-hero">
+      <div class="page-hero-content">
+        <div class="page-breadcrumb">
+          <a href="index.html">Home</a> <span>/</span> <span style="color:var(--nude-light)">Testimonials</span>
+        </div>
+        <h1 class="page-hero-title">
+          Voices of<br><em>Excellence.</em>
+        </h1>
+      </div>
+    </div>
+
+    <!-- FEATURED -->
+    <div class="featured-testimonial">
+      <span class="quote-mark">"</span>
+      <p class="featured-quote reveal">
+        "Makedagold Enterprise did not just design our brand — they understood our soul. The result was a visual identity so precise, so intentional, that it changed how the market perceived us entirely. Our revenue doubled within six months of launch."
+      </p>
+      <div class="featured-author-img">
+        <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=200&q=80" alt="Amara Obi" onerror="this.parentNode.style.background='var(--green)'">
+      </div>
+      <div class="featured-author-name">Amara Obi</div>
+      <div class="featured-author-role">CEO, Lumina Brands — Lagos</div>
+      <div class="stars">★★★★★</div>
+    </div>
+
+    <!-- RATING OVERVIEW -->
+    <div class="rating-overview">
+      <div class="overall-rating reveal-left">
+        <div class="rating-num">4.9</div>
+        <div class="stars" style="font-size:1.2rem;margin:12px 0">★★★★★</div>
+        <div class="rating-label">Overall Rating</div>
+        <div class="rating-total">Based on 200+ verified reviews</div>
+      </div>
+      <div class="rating-bars reveal-right">
+        <div class="rating-bar-row">
+          <div class="rating-bar-label">5 Stars</div>
+          <div class="rating-bar-track"><div class="rating-bar-fill" style="width:92%"></div></div>
+          <div class="rating-bar-num">92%</div>
+        </div>
+        <div class="rating-bar-row">
+          <div class="rating-bar-label">4 Stars</div>
+          <div class="rating-bar-track"><div class="rating-bar-fill" style="width:6%"></div></div>
+          <div class="rating-bar-num">6%</div>
+        </div>
+        <div class="rating-bar-row">
+          <div class="rating-bar-label">3 Stars</div>
+          <div class="rating-bar-track"><div class="rating-bar-fill" style="width:2%"></div></div>
+          <div class="rating-bar-num">2%</div>
+        </div>
+        <div class="rating-bar-row">
+          <div class="rating-bar-label">2 Stars</div>
+          <div class="rating-bar-track"><div class="rating-bar-fill" style="width:0%"></div></div>
+          <div class="rating-bar-num">0%</div>
+        </div>
+        <div class="rating-bar-row">
+          <div class="rating-bar-label">1 Star</div>
+          <div class="rating-bar-track"><div class="rating-bar-fill" style="width:0%"></div></div>
+          <div class="rating-bar-num">0%</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TESTIMONIALS GRID -->
+    <section style="background:var(--black);padding:0">
+      <div class="testimonials-grid">
+
+        <div class="testimonial-card reveal">
+          <div class="tc-service">Branding</div>
+          <div class="tc-stars">★★★★★</div>
+          <p class="tc-quote">"From our first call, I knew this was different. They asked questions no other agency had ever asked — about our values, our customers' emotions, our legacy. The brand they created is us, perfectly captured."</p>
+          <div class="tc-author">
+            <div class="tc-avatar">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80" alt="Chukwuemeka Adaeze" onerror="">
+            </div>
+            <div>
+              <div class="tc-name">Chukwuemeka Adaeze</div>
+              <div class="tc-role">Founder, NovaCraft Nigeria</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card reveal">
+          <div class="tc-service">Interior Design</div>
+          <div class="tc-stars">★★★★★</div>
+          <p class="tc-quote">"Our office was transformed beyond what I imagined possible. Every resin piece, every detail — it screams premium. Clients walk in and immediately trust us more. That's the power of good design."</p>
+          <div class="tc-author">
+            <div class="tc-avatar">
+              <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=100&q=80" alt="Halima Zakari" onerror="">
+            </div>
+            <div>
+              <div class="tc-name">Halima Zakari</div>
+              <div class="tc-role">MD, Pinnacle Investment Group</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card reveal">
+          <div class="tc-service">Fashion Atelier</div>
+          <div class="tc-stars">★★★★★</div>
+          <p class="tc-quote">"I wore a Makedagold creation to my daughter's wedding and received more compliments than the bride! The craftsmanship is museum-quality. I have since commissioned three more pieces."</p>
+          <div class="tc-author">
+            <div class="tc-avatar">
+              <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=100&q=80" alt="Prof. Ngozi Okonkwo" onerror="">
+            </div>
+            <div>
+              <div class="tc-name">Prof. Ngozi Okonkwo</div>
+              <div class="tc-role">Academic & Cultural Ambassador</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card reveal">
+          <div class="tc-service">Beauty & Cosmetics</div>
+          <div class="tc-stars">★★★★★</div>
+          <p class="tc-quote">"As a woman with deep melanin, finding products that truly work for my skin tone has always been a challenge. Makedagold's cosmetology services changed everything. I feel seen and beautiful."</p>
+          <div class="tc-author">
+            <div class="tc-avatar">
+              <img src="https://images.unsplash.com/photo-1589571894960-20bbe2828d0a?w=100&q=80" alt="Fatima Al-Hassan" onerror="">
+            </div>
+            <div>
+              <div class="tc-name">Fatima Al-Hassan</div>
+              <div class="tc-role">Marketing Executive, Abuja</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card reveal">
+          <div class="tc-service">Business Solutions</div>
+          <div class="tc-stars">★★★★★</div>
+          <p class="tc-quote">"CEO Bilkisu's technical depth is unparalleled. She audited our entire IT infrastructure, identified critical vulnerabilities, and rebuilt our digital operations. We haven't had a single security incident since."</p>
+          <div class="tc-author">
+            <div class="tc-avatar">
+              <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&q=80" alt="Ahmed Bello" onerror="">
+            </div>
+            <div>
+              <div class="tc-name">Ahmed Bello</div>
+              <div class="tc-role">CTO, Sterling FinTech</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card reveal">
+          <div class="tc-service">Tomato Manufacturing</div>
+          <div class="tc-stars">★★★★★</div>
+          <p class="tc-quote">"We supply Makedagold tomato paste to 14 restaurants across Abuja. The quality is consistent, the packaging is premium, and their customer service is world-class. A supplier we are proud to partner with."</p>
+          <div class="tc-author">
+            <div class="tc-avatar">
+              <img src="https://images.unsplash.com/photo-1547425260-76bcadfb4f2c?w=100&q=80" alt="Emeka Okafor" onerror="">
+            </div>
+            <div>
+              <div class="tc-name">Emeka Okafor</div>
+              <div class="tc-role">Director, Apex Food Distribution</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card reveal">
+          <div class="tc-service">Branding</div>
+          <div class="tc-stars">★★★★★</div>
+          <p class="tc-quote">"Working with Makedagold is the best business decision I made this year. They delivered a full website, brand guide, and launch strategy in 6 weeks. Results exceeded every expectation."</p>
+          <div class="tc-author">
+            <div class="tc-avatar">
+              <img src="https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=100&q=80" alt="Tunde Ogunleye" onerror="">
+            </div>
+            <div>
+              <div class="tc-name">Tunde Ogunleye</div>
+              <div class="tc-role">Founder, GreenPath Logistics</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card reveal">
+          <div class="tc-service">Interior Design</div>
+          <div class="tc-stars">★★★★★</div>
+          <p class="tc-quote">"The resin dining table they created for our home is the conversation piece of every gathering. It is art and furniture simultaneously. True mastery of craft."</p>
+          <div class="tc-author">
+            <div class="tc-avatar">
+              <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=100&q=80" alt="Dr. Samuel Okeke" onerror="">
+            </div>
+            <div>
+              <div class="tc-name">Dr. Samuel Okeke</div>
+              <div class="tc-role">Physician & Art Collector</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card reveal">
+          <div class="tc-service">Fashion Atelier</div>
+          <div class="tc-stars">★★★★★</div>
+          <p class="tc-quote">"My brand identity is now a cohesive visual story, my website converts visitors to clients, and my fashion line is finally getting the recognition it deserves. Makedagold made all of this happen."</p>
+          <div class="tc-author">
+            <div class="tc-avatar">
+              <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=100&q=80" alt="Chisom Nwachukwu" onerror="">
+            </div>
+            <div>
+              <div class="tc-name">Chisom Nwachukwu</div>
+              <div class="tc-role">Fashion Designer & Entrepreneur</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- AS SEEN IN -->
+    <div class="press-section">
+      <div class="section-label reveal" style="justify-content:center">Recognized By</div>
+      <h2 class="section-title reveal" style="text-align:center">As Seen <em>In</em></h2>
+      <div class="press-logos">
+        <div class="press-logo reveal">Business Day NG</div>
+        <div class="press-logo reveal">The Entrepreneur Africa</div>
+        <div class="press-logo reveal">Brand Africa</div>
+        <div class="press-logo reveal">Pulse Nigeria</div>
+        <div class="press-logo reveal">Style Africa</div>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <section style="background:var(--black);text-align:center;padding:100px 5%">
+      <h2 class="section-title reveal" style="text-align:center">Be Our Next <em>Success Story</em></h2>
+      <p class="section-subtitle reveal" style="margin:20px auto 48px;text-align:center">
+        Join 500+ clients who chose excellence.
+      </p>
+      <div class="reveal" style="display:flex;justify-content:center;gap:20px;flex-wrap:wrap">
+        <a href="contact.html" class="btn btn-gold"><span>Start Your Project</span><span class="btn-arrow">→</span></a>
+        <a href="payment.html" class="btn btn-outline"><span>Book a Service</span></a>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="footer-root"></div>
+  <div id="chatbot-root"></div>
+  <script src="js/components.js"></script>
+  <script>
+    document.getElementById('preloader-root').innerHTML = renderPreloader();
+    document.getElementById('cursor-root').innerHTML = renderCursor();
+    document.getElementById('nav-root').innerHTML = renderNav('testimonials.html');
+    document.getElementById('footer-root').innerHTML = renderFooter();
+    document.getElementById('chatbot-root').innerHTML = renderChatbot();
+  </script>
+  <script src="js/main.js"></script>
+</body>
+</html>

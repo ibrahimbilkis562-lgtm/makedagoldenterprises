@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us — Makedagold Enterprise</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .page-hero {
+      min-height: 55vh; display: flex; align-items: flex-end;
+      padding: 0 5% 80px;
+      background: linear-gradient(135deg, var(--black) 0%, var(--green) 60%, var(--black-mid) 100%);
+      position: relative; overflow: hidden;
+    }
+    .page-hero::before {
+      content: 'ABOUT'; position: absolute; right: 5%; bottom: -20px;
+      font-family: var(--font-display); font-size: 18rem; font-weight: 700;
+      color: rgba(255,255,255,0.02); line-height: 1; pointer-events: none;
+    }
+    .page-hero-content { position: relative; z-index: 1; }
+    .page-breadcrumb {
+      font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 20px; display: flex; align-items: center; gap: 8px;
+    }
+    .page-hero-title {
+      font-family: var(--font-display); font-size: clamp(3rem, 6vw, 6rem);
+      font-weight: 300; color: var(--nude-light); line-height: 1.05;
+    }
+    .page-hero-title em { font-style: italic; color: var(--gold-light); }
+
+    /* STORY */
+    .story-section {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 100px; align-items: center;
+    }
+    .story-img-wrap { position: relative; }
+    .story-img {
+      aspect-ratio: 4/5; overflow: hidden;
+      background: linear-gradient(160deg, var(--green) 0%, var(--black-mid) 100%);
+    }
+    .story-img img { opacity: 0.7; }
+    .story-img-frame {
+      position: absolute; bottom: -20px; right: -20px;
+      width: 60%; height: 40%;
+      border: 1px solid var(--gold); pointer-events: none;
+    }
+    .story-quote {
+      position: absolute; top: 40px; left: -30px;
+      background: var(--gold); color: var(--black);
+      padding: 20px 24px; max-width: 200px;
+      font-family: var(--font-display); font-size: 1rem;
+      font-style: italic; line-height: 1.4;
+    }
+    .mission-vision {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 2px; margin-top: 60px;
+    }
+    .mv-card {
+      background: var(--black-soft); padding: 50px 40px;
+      border-top: 2px solid var(--gold);
+    }
+    .mv-label {
+      font-size: 0.6rem; letter-spacing: 0.3em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 16px;
+    }
+    .mv-text {
+      font-family: var(--font-display); font-size: 1.15rem;
+      font-weight: 300; line-height: 1.7; color: var(--nude-light);
+    }
+
+    /* CEO */
+    .ceo-section {
+      background: var(--black-soft); padding: 100px 5%;
+    }
+    .ceo-grid { display: grid; grid-template-columns: 400px 1fr; gap: 80px; align-items: center; }
+    .ceo-portrait {
+      position: relative;
+    }
+    .ceo-img {
+      aspect-ratio: 3/4; overflow: hidden;
+      background: linear-gradient(135deg, var(--green) 0%, var(--black) 60%);
+    }
+    .ceo-img img { opacity: 0.65; }
+    .ceo-name-tag {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      padding: 30px;
+      background: linear-gradient(to top, var(--black), transparent);
+    }
+    .ceo-name {
+      font-family: var(--font-display); font-size: 1.5rem;
+      color: var(--nude-light); font-weight: 400;
+    }
+    .ceo-role {
+      font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase;
+      color: var(--gold); margin-top: 4px;
+    }
+    .ceo-skills {
+      display: flex; flex-wrap: wrap; gap: 8px; margin: 30px 0;
+    }
+    .ceo-skill {
+      padding: 6px 16px; border: 1px solid rgba(184,150,46,0.3);
+      font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--gold-light);
+    }
+    .ceo-bio {
+      font-size: 0.9rem; line-height: 1.9; color: rgba(245,237,227,0.65);
+      margin-top: 20px;
+    }
+
+    /* VALUES */
+    .values-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; margin-top: 60px;
+    }
+    .value-card {
+      padding: 48px 32px; background: var(--black-soft);
+      border-bottom: 2px solid transparent;
+      transition: var(--transition);
+    }
+    .value-card:hover { border-bottom-color: var(--gold); background: var(--black-mid); }
+    .value-letter {
+      font-family: var(--font-display); font-size: 5rem; font-weight: 300;
+      color: rgba(184,150,46,0.15); line-height: 1; margin-bottom: 16px;
+    }
+    .value-name {
+      font-family: var(--font-display); font-size: 1.3rem; color: var(--nude-light);
+      margin-bottom: 12px;
+    }
+    .value-desc { font-size: 0.8rem; line-height: 1.8; color: rgba(245,237,227,0.5); }
+
+    /* TEAM */
+    .team-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 60px;
+    }
+    .team-card {
+      overflow: hidden; background: var(--black-soft);
+      transition: var(--transition);
+    }
+    .team-card:hover { transform: translateY(-6px); }
+    .team-img {
+      aspect-ratio: 3/4; overflow: hidden;
+      background: linear-gradient(135deg, var(--green-pale), var(--black-mid));
+      position: relative;
+    }
+    .team-img img { opacity: 0.7; transition: transform 0.6s ease; }
+    .team-card:hover .team-img img { transform: scale(1.05); }
+    .team-info { padding: 24px; border-top: 1px solid rgba(184,150,46,0.2); }
+    .team-name { font-family: var(--font-display); font-size: 1.1rem; color: var(--nude-light); }
+    .team-title { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-top: 6px; }
+
+    @media (max-width: 1024px) {
+      .story-section { grid-template-columns: 1fr; gap: 60px; }
+      .ceo-grid { grid-template-columns: 1fr; }
+      .values-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .mission-vision { grid-template-columns: 1fr; }
+      .team-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div id="preloader-root"></div>
+  <div id="cursor-root"></div>
+  <div id="nav-root"></div>
+
+  <main class="page-wrap" style="padding-top:0">
+
+    <!-- PAGE HERO -->
+    <div class="page-hero">
+      <div class="page-hero-content">
+        <div class="page-breadcrumb">
+          <a href="index.html">Home</a> <span>/</span> <span style="color:var(--nude-light)">About</span>
+        </div>
+        <h1 class="page-hero-title">
+          Our Story.<br>Our <em>Legacy.</em>
+        </h1>
+      </div>
+    </div>
+
+    <!-- BRAND STORY -->
+    <section style="background:var(--black)">
+      <div class="story-section">
+        <div class="story-img-wrap reveal-left">
+          <div class="story-img">
+            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=600&q=80" alt="Brand Story" onerror="this.style.display='none'">
+          </div>
+          <div class="story-img-frame"></div>
+          <div class="story-quote">"Every detail is a deliberate act of excellence."</div>
+        </div>
+        <div class="reveal-right">
+          <div class="section-label">Our Origin</div>
+          <h2 class="section-title">
+            Born from a<br>Refusal to be <em>Ordinary</em>
+          </h2>
+          <div class="divider"></div>
+          <p style="font-size:0.9rem;line-height:1.9;color:rgba(245,237,227,0.65);margin-bottom:20px">
+            Makedagold Enterprise emerged from a singular vision: to build a brand that does not simply exist within industries, but redefines them. Founded in Abuja, Nigeria, with a global mindset, we set out to prove that African enterprise can compete — and lead — on the world stage.
+          </p>
+          <p style="font-size:0.9rem;line-height:1.9;color:rgba(245,237,227,0.65);margin-bottom:20px">
+            The name itself is a declaration. <em style="color:var(--gold-light);font-style:italic">"Makedagold"</em> — to make something of lasting value. To turn potential into legacy. We live this every single day through every client interaction, every design decision, every product we bring to market.
+          </p>
+          <p style="font-size:0.9rem;line-height:1.9;color:rgba(245,237,227,0.65)">
+            From creative design to fashion atelier, from interior art to food manufacturing — our breadth is our strength. We are proof that excellence knows no boundary.
+          </p>
+        </div>
+      </div>
+
+      <!-- MISSION & VISION -->
+      <div class="mission-vision reveal" style="margin-top:80px">
+        <div class="mv-card">
+          <div class="mv-label">✦ Our Mission</div>
+          <p class="mv-text">"To craft exceptional solutions with precision and creativity, delivering value that reflects elegance, quality, and purpose in every detail."</p>
+        </div>
+        <div class="mv-card">
+          <div class="mv-label">◈ Our Vision</div>
+          <p class="mv-text">"To redefine excellence across industries and build a legacy brand that inspires trust, beauty, and lasting impact worldwide."</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CEO SECTION -->
+    <div class="ceo-section">
+      <div class="section-label">Leadership</div>
+      <h2 class="section-title">Meet the <em>Visionary</em></h2>
+      <div class="ceo-grid" style="margin-top:60px">
+        <div class="ceo-portrait reveal-left">
+          <div class="ceo-img">
+            <img src="https://images.unsplash.com/photo-1589571894960-20bbe2828d0a?w=500&q=80" alt="Bilkisu Saleh Ibrahim — CEO" onerror="this.style.display='none'">
+          </div>
+          <div class="ceo-name-tag">
+            <div class="ceo-name">Bilkisu Saleh Ibrahim</div>
+            <div class="ceo-role">Founder & Chief Executive Officer</div>
+          </div>
+        </div>
+        <div class="reveal-right">
+          <div class="section-label">The CEO</div>
+          <h3 style="font-family:var(--font-display);font-size:2.4rem;font-weight:300;color:var(--nude-light);margin-bottom:24px">
+            Bilkisu Saleh Ibrahim
+          </h3>
+          <div class="ceo-skills">
+            <span class="ceo-skill">Web Developer</span>
+            <span class="ceo-skill">Cybersecurity Specialist</span>
+            <span class="ceo-skill">IT Specialist</span>
+            <span class="ceo-skill">Cosmetologist</span>
+            <span class="ceo-skill">Creative Director</span>
+            <span class="ceo-skill">Entrepreneur</span>
+          </div>
+          <div class="divider"></div>
+          <p class="ceo-bio">
+            Bilkisu Saleh Ibrahim is a rare convergence of technical mastery and creative genius. A certified web developer and cybersecurity specialist by training, she is also an accomplished cosmetologist and creative visionary — a combination that has shaped Makedagold Enterprise into a truly multidimensional brand.
+          </p>
+          <p class="ceo-bio">
+            Based in Abuja, Nigeria, Bilkisu founded Makedagold Enterprise on the conviction that African businesses deserve world-class solutions. Her approach blends deep technical knowledge with an intuitive understanding of beauty, culture, and human experience.
+          </p>
+          <p class="ceo-bio">
+            Under her leadership, the brand has grown to serve clients across Nigeria and beyond — redefining standards in every industry it enters.
+          </p>
+          <div style="margin-top:36px;padding:24px;border-left:2px solid var(--gold);background:rgba(184,150,46,0.05)">
+            <p style="font-family:var(--font-display);font-size:1.2rem;font-style:italic;color:var(--gold-light)">
+              "Excellence is not a destination — it is the only way I know how to work."
+            </p>
+            <p style="font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(245,237,227,0.4);margin-top:10px">— Bilkisu Saleh Ibrahim</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VALUES -->
+    <section style="background:var(--black)">
+      <div class="reveal" style="text-align:center">
+        <div class="section-label" style="justify-content:center">What Drives Us</div>
+        <h2 class="section-title" style="text-align:center">Our Core <em>Values</em></h2>
+      </div>
+      <div class="values-grid stagger">
+        <div class="value-card reveal">
+          <div class="value-letter">C</div>
+          <h3 class="value-name">Creativity</h3>
+          <p class="value-desc">We approach every challenge with fresh eyes and bold ideas. Creativity is not just what we do — it is who we are.</p>
+        </div>
+        <div class="value-card reveal">
+          <div class="value-letter">E</div>
+          <h3 class="value-name">Excellence</h3>
+          <p class="value-desc">We hold ourselves to an uncompromising standard. Mediocrity has no place in our vocabulary or our deliverables.</p>
+        </div>
+        <div class="value-card reveal">
+          <div class="value-letter">V</div>
+          <h3 class="value-name">Value</h3>
+          <p class="value-desc">Every engagement is designed to generate meaningful, measurable returns for our clients — in business, beauty, and beyond.</p>
+        </div>
+        <div class="value-card reveal">
+          <div class="value-letter">I</div>
+          <h3 class="value-name">Impact</h3>
+          <p class="value-desc">We measure success by the lasting difference we make — in our clients' businesses, communities, and lives.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section style="background:var(--green);text-align:center;padding:100px 5%">
+      <div class="section-label" style="justify-content:center" class="reveal">Partnership</div>
+      <h2 class="section-title reveal" style="text-align:center">Ready to Work <em>Together?</em></h2>
+      <p class="section-subtitle reveal" style="margin:20px auto 48px;text-align:center">
+        Let's craft something extraordinary together.
+      </p>
+      <div style="display:flex;justify-content:center;gap:20px;flex-wrap:wrap" class="reveal">
+        <a href="contact.html" class="btn btn-gold">
+          <span>Start a Project</span><span class="btn-arrow">→</span>
+        </a>
+        <a href="services.html" class="btn btn-outline">
+          <span>View Services</span>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="footer-root"></div>
+  <div id="chatbot-root"></div>
+  <script src="js/components.js"></script>
+  <script>
+    document.getElementById('preloader-root').innerHTML = renderPreloader();
+    document.getElementById('cursor-root').innerHTML = renderCursor();
+    document.getElementById('nav-root').innerHTML = renderNav('about.html');
+    document.getElementById('footer-root').innerHTML = renderFooter();
+    document.getElementById('chatbot-root').innerHTML = renderChatbot();
+  </script>
+  <script src="js/main.js"></script>
+</body>
+</html>

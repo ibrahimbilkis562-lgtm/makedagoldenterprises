@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Makedagold Enterprise — Crafting Value. Inspiring Excellence.</title>
+  <meta name="description" content="Makedagold Enterprise — A premium multi-industry brand in Abuja, Nigeria. Creative design, beauty, fashion, interior design, business solutions & more.">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh; position: relative;
+      display: flex; align-items: center;
+      overflow: hidden; background: var(--black);
+    }
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background: 
+        radial-gradient(ellipse 80% 60% at 70% 50%, rgba(45,74,62,0.35) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 80% at 20% 80%, rgba(184,150,46,0.1) 0%, transparent 50%),
+        linear-gradient(135deg, #0A0A0A 0%, #1A1A1A 50%, #0A0A0A 100%);
+    }
+    .hero-pattern {
+      position: absolute; inset: 0; z-index: 0; opacity: 0.04;
+      background-image: 
+        repeating-linear-gradient(0deg, transparent, transparent 60px, rgba(212,175,55,0.5) 60px, rgba(212,175,55,0.5) 61px),
+        repeating-linear-gradient(90deg, transparent, transparent 60px, rgba(212,175,55,0.5) 60px, rgba(212,175,55,0.5) 61px);
+    }
+    .hero-content {
+      position: relative; z-index: 2; padding: 0 5%;
+      max-width: 760px;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 8px 20px; margin-bottom: 36px;
+      border: 1px solid rgba(184,150,46,0.4);
+      background: rgba(184,150,46,0.08);
+      font-size: 0.62rem; letter-spacing: 0.3em; text-transform: uppercase;
+      color: var(--gold-light);
+      animation: fadeInDown 1s ease 0.3s both;
+    }
+    .hero-badge::before { content: '✦'; font-size: 0.7rem; }
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(3.2rem, 7vw, 7rem);
+      font-weight: 300; line-height: 1.05;
+      letter-spacing: -0.01em;
+      color: var(--nude-light);
+      animation: fadeInUp 1s ease 0.5s both;
+    }
+    .hero-title em { 
+      font-style: italic; color: var(--gold-light);
+      display: block;
+    }
+    .hero-subtitle {
+      font-size: clamp(0.85rem, 1.5vw, 1rem);
+      font-weight: 300; line-height: 1.9;
+      color: rgba(245,237,227,0.6);
+      margin: 30px 0 48px; max-width: 500px;
+      animation: fadeInUp 1s ease 0.7s both;
+    }
+    .hero-actions {
+      display: flex; gap: 20px; flex-wrap: wrap;
+      animation: fadeInUp 1s ease 0.9s both;
+    }
+    .hero-scroll {
+      position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+      z-index: 2; display: flex; flex-direction: column;
+      align-items: center; gap: 8px;
+      font-size: 0.6rem; letter-spacing: 0.25em; text-transform: uppercase;
+      color: rgba(245,237,227,0.35);
+      animation: fadeIn 1s ease 1.5s both;
+    }
+    .scroll-line {
+      width: 1px; height: 50px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: scrollDown 2s ease infinite;
+    }
+    @keyframes scrollDown { 0% { transform: scaleY(0); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform: scaleY(1); transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
+    .hero-floating {
+      position: absolute; right: 5%; top: 50%; transform: translateY(-50%);
+      z-index: 2; display: flex; flex-direction: column; gap: 24px;
+      animation: fadeInRight 1s ease 1.1s both;
+    }
+    .hero-stat {
+      text-align: right; padding: 20px 24px;
+      border-right: 2px solid var(--gold);
+      background: rgba(10,10,10,0.6); backdrop-filter: blur(10px);
+    }
+    .hero-stat-num {
+      font-family: var(--font-display); font-size: 2.4rem;
+      font-weight: 300; color: var(--gold-light); line-height: 1;
+    }
+    .hero-stat-label {
+      font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: rgba(245,237,227,0.45); margin-top: 4px;
+    }
+    @keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeInRight { from { opacity: 0; transform: translateY(-50%) translateX(30px); } to { opacity: 1; transform: translateY(-50%) translateX(0); } }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    /* ===== MARQUEE ===== */
+    .marquee-section {
+      background: var(--gold); padding: 18px 0; overflow: hidden;
+    }
+    .marquee-track {
+      display: flex; gap: 0; white-space: nowrap;
+      animation: marquee 20s linear infinite;
+    }
+    .marquee-item {
+      display: inline-flex; align-items: center; gap: 20px;
+      padding: 0 30px;
+      font-size: 0.65rem; font-weight: 700; letter-spacing: 0.3em;
+      text-transform: uppercase; color: var(--black);
+    }
+    .marquee-dot { width: 5px; height: 5px; background: var(--black); border-radius: 50%; }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* ===== INTRO ===== */
+    .intro-section {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+      align-items: center;
+    }
+    .intro-visual {
+      position: relative; aspect-ratio: 3/4; overflow: hidden;
+    }
+    .intro-img {
+      width: 100%; height: 100%;
+      background: linear-gradient(135deg, var(--green) 0%, var(--black-mid) 50%, var(--green-light) 100%);
+      position: relative; overflow: hidden;
+    }
+    .intro-img::before {
+      content: 'M'; position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display); font-size: 20rem; font-weight: 300;
+      color: rgba(212,175,55,0.08); line-height: 1;
+    }
+    .intro-img-accent {
+      position: absolute; bottom: -1px; right: -1px;
+      width: 60%; height: 50%;
+      border: 1px solid var(--gold); pointer-events: none;
+    }
+    .intro-tag {
+      position: absolute; top: 30px; left: -20px;
+      background: var(--gold); color: var(--black);
+      padding: 12px 20px; font-size: 0.65rem;
+      letter-spacing: 0.2em; text-transform: uppercase; font-weight: 700;
+      writing-mode: vertical-rl; text-orientation: mixed;
+      transform: rotate(180deg);
+    }
+
+    /* ===== SERVICES GRID ===== */
+    .services-preview {
+      background: var(--black-soft);
+    }
+    .services-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+      margin-top: 60px;
+    }
+    .service-card {
+      position: relative; padding: 50px 36px;
+      background: var(--black); overflow: hidden;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+    .service-card::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(45,74,62,0.5), transparent);
+      opacity: 0; transition: var(--transition);
+    }
+    .service-card:hover::before { opacity: 1; }
+    .service-card:hover { transform: translateY(-4px); }
+    .service-num {
+      font-family: var(--font-display); font-size: 0.75rem;
+      color: var(--gold); letter-spacing: 0.2em; margin-bottom: 24px;
+      display: block;
+    }
+    .service-icon {
+      font-size: 2rem; margin-bottom: 20px;
+    }
+    .service-name {
+      font-family: var(--font-display); font-size: 1.4rem;
+      font-weight: 400; color: var(--nude-light);
+      margin-bottom: 16px; line-height: 1.3;
+    }
+    .service-desc {
+      font-size: 0.8rem; line-height: 1.8;
+      color: rgba(245,237,227,0.5);
+    }
+    .service-arrow {
+      position: absolute; bottom: 30px; right: 30px;
+      width: 36px; height: 36px; border: 1px solid rgba(184,150,46,0.3);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--gold); font-size: 1rem;
+      transform: translateX(10px); opacity: 0;
+      transition: var(--transition);
+    }
+    .service-card:hover .service-arrow { transform: translateX(0); opacity: 1; }
+    .service-gold-line {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      height: 2px; background: var(--gold);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+    .service-card:hover .service-gold-line { transform: scaleX(1); }
+
+    /* ===== WHY US ===== */
+    .why-section { background: var(--green); }
+    .why-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 2px; margin-top: 60px;
+    }
+    .why-card {
+      background: rgba(10,10,10,0.5); padding: 48px 32px;
+      border-top: 2px solid rgba(212,175,55,0.3);
+      transition: var(--transition);
+    }
+    .why-card:hover {
+      background: rgba(10,10,10,0.8);
+      border-top-color: var(--gold);
+    }
+    .why-icon { font-size: 1.8rem; margin-bottom: 20px; }
+    .why-title {
+      font-family: var(--font-display); font-size: 1.2rem;
+      color: var(--nude-light); margin-bottom: 14px;
+    }
+    .why-text { font-size: 0.8rem; line-height: 1.8; color: rgba(245,237,227,0.55); }
+
+    /* ===== TESTIMONIAL STRIP ===== */
+    .testimonial-strip {
+      background: var(--black); padding: 80px 5%;
+      text-align: center;
+    }
+    .testimonial-quote {
+      font-family: var(--font-display);
+      font-size: clamp(1.4rem, 3vw, 2.4rem);
+      font-weight: 300; font-style: italic;
+      color: var(--nude-light); line-height: 1.5;
+      max-width: 800px; margin: 0 auto 30px;
+    }
+    .testimonial-author {
+      font-size: 0.7rem; letter-spacing: 0.25em;
+      text-transform: uppercase; color: var(--gold);
+    }
+
+    /* ===== CTA SECTION ===== */
+    .cta-section {
+      background: linear-gradient(135deg, var(--black-mid), var(--green));
+      text-align: center; padding: 120px 5%;
+      position: relative; overflow: hidden;
+    }
+    .cta-section::before {
+      content: 'GOLD'; position: absolute;
+      font-family: var(--font-display); font-size: 25rem;
+      font-weight: 700; color: rgba(255,255,255,0.02);
+      top: 50%; left: 50%; transform: translate(-50%, -50%);
+      letter-spacing: 0.05em; pointer-events: none; white-space: nowrap;
+    }
+    .cta-title {
+      font-family: var(--font-display); font-size: clamp(2.5rem, 5vw, 5rem);
+      font-weight: 300; color: var(--nude-light); line-height: 1.1;
+      margin-bottom: 24px; position: relative; z-index: 1;
+    }
+    .cta-sub {
+      font-size: 0.9rem; color: rgba(245,237,227,0.6);
+      margin-bottom: 48px; position: relative; z-index: 1;
+    }
+    .cta-btns { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; position: relative; z-index: 1; }
+
+    @media (max-width: 1024px) {
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .why-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero-floating { display: none; }
+    }
+    @media (max-width: 768px) {
+      .intro-section { grid-template-columns: 1fr; }
+      .services-grid { grid-template-columns: 1fr; }
+      .why-grid { grid-template-columns: 1fr; }
+      .hero-title { font-size: 3rem; }
+    }
+  </style>
+</head>
+<body>
+  <div id="preloader-root"></div>
+  <div id="cursor-root"></div>
+
+  <div id="nav-root"></div>
+
+  <main class="page-wrap" style="padding-top:0">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-pattern"></div>
+      <div class="hero-content">
+        <div class="hero-badge">Premium Multi-Industry Brand · Abuja, Nigeria</div>
+        <h1 class="hero-title">
+          Where Elegance<br>Meets
+          <em>Excellence.</em>
+        </h1>
+        <p class="hero-subtitle">
+          We craft exceptional solutions with precision and creativity — delivering value that reflects elegance, quality, and purpose in every detail.
+        </p>
+        <div class="hero-actions">
+          <a href="services.html" class="btn btn-gold">
+            <span>Explore Services</span>
+            <span class="btn-arrow">→</span>
+          </a>
+          <a href="about.html" class="btn btn-outline">
+            <span>Our Story</span>
+          </a>
+        </div>
+      </div>
+      <div class="hero-floating">
+        <div class="hero-stat">
+          <div class="hero-stat-num">6+</div>
+          <div class="hero-stat-label">Industries Served</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">500+</div>
+          <div class="hero-stat-label">Projects Delivered</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">100%</div>
+          <div class="hero-stat-label">Client Satisfaction</div>
+        </div>
+      </div>
+      <div class="hero-scroll">
+        <div class="scroll-line"></div>
+        <span>Scroll</span>
+      </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee-section">
+      <div class="marquee-track">
+        <span class="marquee-item"><span class="marquee-dot"></span>Creative Design</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Business Solutions</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Interior Design</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Resin Art</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Beauty & Cosmetics</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Fashion Atelier</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Tomato Manufacturing</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Creative Design</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Business Solutions</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Interior Design</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Resin Art</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Beauty & Cosmetics</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Fashion Atelier</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Tomato Manufacturing</span>
+      </div>
+    </div>
+
+    <!-- INTRO -->
+    <section style="background: var(--black)">
+      <div class="intro-section">
+        <div class="intro-visual reveal-left">
+          <div class="intro-img">
+            <img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=600&q=80" alt="Makedagold Enterprise" style="opacity:0.6" onerror="this.style.display='none'">
+          </div>
+          <div class="intro-img-accent"></div>
+          <div class="intro-tag">Since 2020</div>
+        </div>
+        <div class="reveal-right">
+          <div class="section-label">Our Identity</div>
+          <h2 class="section-title">
+            A Legacy Brand<br>Built on <em>Purpose</em>
+          </h2>
+          <div class="divider"></div>
+          <p class="section-subtitle">
+            Makedagold Enterprise was born from the belief that beauty, creativity, and impact are not luxuries — they are necessities. We operate across industries, united by one uncompromising standard: excellence.
+          </p>
+          <p style="font-size:0.82rem;line-height:1.9;color:rgba(245,237,227,0.5);margin-top:20px;max-width:480px">
+            From bespoke interiors to global-ready brand identities, from couture fashion to artisanal food production — every solution we craft is a testament to the art of doing more with intention.
+          </p>
+          <div style="margin-top:40px;display:flex;gap:40px">
+            <div>
+              <div style="font-family:var(--font-display);font-size:2.5rem;color:var(--gold-light)">6+</div>
+              <div style="font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(245,237,227,0.4)">Industries</div>
+            </div>
+            <div>
+              <div style="font-family:var(--font-display);font-size:2.5rem;color:var(--gold-light)">500+</div>
+              <div style="font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(245,237,227,0.4)">Projects</div>
+            </div>
+            <div>
+              <div style="font-family:var(--font-display);font-size:2.5rem;color:var(--gold-light)">5★</div>
+              <div style="font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(245,237,227,0.4)">Rating</div>
+            </div>
+          </div>
+          <a href="about.html" class="btn btn-outline" style="margin-top:40px">
+            <span>Learn More About Us</span>
+            <span class="btn-arrow">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES PREVIEW -->
+    <section class="services-preview">
+      <div class="reveal" style="text-align:center">
+        <div class="section-label" style="justify-content:center">What We Offer</div>
+        <h2 class="section-title" style="text-align:center">
+          Crafted Solutions<br>for Every <em>Vision</em>
+        </h2>
+      </div>
+      <div class="services-grid stagger">
+        <div class="service-card reveal">
+          <span class="service-num">01</span>
+          <div class="service-icon">✦</div>
+          <h3 class="service-name">Creative Design & Branding</h3>
+          <p class="service-desc">Brand identities that command attention. Logos, visual systems, and creative direction for businesses that refuse to be ordinary.</p>
+          <div class="service-arrow">→</div>
+          <div class="service-gold-line"></div>
+        </div>
+        <div class="service-card reveal">
+          <span class="service-num">02</span>
+          <div class="service-icon">◈</div>
+          <h3 class="service-name">Business Solutions</h3>
+          <p class="service-desc">Strategic consulting, digital transformation, and operational excellence frameworks that position your business for sustainable growth.</p>
+          <div class="service-arrow">→</div>
+          <div class="service-gold-line"></div>
+        </div>
+        <div class="service-card reveal">
+          <span class="service-num">03</span>
+          <div class="service-icon">⬡</div>
+          <h3 class="service-name">Interior Design & Resin Art</h3>
+          <p class="service-desc">Environments that breathe luxury. Custom interiors and bespoke resin art pieces that transform spaces into sensory experiences.</p>
+          <div class="service-arrow">→</div>
+          <div class="service-gold-line"></div>
+        </div>
+        <div class="service-card reveal">
+          <span class="service-num">04</span>
+          <div class="service-icon">❋</div>
+          <h3 class="service-name">Beauty & Cosmetics</h3>
+          <p class="service-desc">Premium beauty formulations and cosmetic services that honour every skin tone. Beauty that is inclusive, elevated, and intentional.</p>
+          <div class="service-arrow">→</div>
+          <div class="service-gold-line"></div>
+        </div>
+        <div class="service-card reveal">
+          <span class="service-num">05</span>
+          <div class="service-icon">◇</div>
+          <h3 class="service-name">Fashion & Atelier</h3>
+          <p class="service-desc">Bespoke fashion crafted with precision. From couture design to ready-to-wear collections, each piece tells a story of elegance and culture.</p>
+          <div class="service-arrow">→</div>
+          <div class="service-gold-line"></div>
+        </div>
+        <div class="service-card reveal">
+          <span class="service-num">06</span>
+          <div class="service-icon">◉</div>
+          <h3 class="service-name">Tomato Paste Manufacturing</h3>
+          <p class="service-desc">Premium-grade tomato paste produced with the highest quality standards. Pure, rich, and made for kitchens that demand excellence.</p>
+          <div class="service-arrow">→</div>
+          <div class="service-gold-line"></div>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:50px">
+        <a href="services.html" class="btn btn-gold">
+          <span>View All Services</span>
+          <span class="btn-arrow">→</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- WHY US -->
+    <section class="why-section">
+      <div class="reveal" style="text-align:center">
+        <div class="section-label" style="justify-content:center">Our Difference</div>
+        <h2 class="section-title" style="text-align:center">Why <em>Makedagold</em></h2>
+      </div>
+      <div class="why-grid stagger">
+        <div class="why-card reveal">
+          <div class="why-icon">◈</div>
+          <h3 class="why-title">Multi-Industry Mastery</h3>
+          <p class="why-text">We bring cross-industry expertise to every project, allowing us to offer solutions that are holistic, innovative, and deeply informed.</p>
+        </div>
+        <div class="why-card reveal">
+          <div class="why-icon">✦</div>
+          <h3 class="why-title">Premium Standards</h3>
+          <p class="why-text">Excellence is not a goal — it is our baseline. Every deliverable is refined to reflect the highest standards of quality and craftsmanship.</p>
+        </div>
+        <div class="why-card reveal">
+          <div class="why-icon">◉</div>
+          <h3 class="why-title">Purpose-Driven</h3>
+          <p class="why-text">We don't just deliver products or services — we deliver impact. Every project is aligned with meaningful outcomes for our clients.</p>
+        </div>
+        <div class="why-card reveal">
+          <div class="why-icon">❋</div>
+          <h3 class="why-title">Client-Centred</h3>
+          <p class="why-text">Your vision becomes our mission. We listen deeply, collaborate thoughtfully, and deliver precisely what you need — and more.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIAL STRIP -->
+    <div class="testimonial-strip reveal">
+      <div class="testimonial-quote">"Working with Makedagold Enterprise transformed our brand identity completely. The level of elegance, detail, and strategic thinking they brought to our project was extraordinary."</div>
+      <div class="testimonial-author">✦ Amara Obi — CEO, Lumina Brands Lagos</div>
+      <div style="margin-top:24px">
+        <a href="testimonials.html" class="btn btn-outline" style="margin:0 auto">
+          <span>Read All Testimonials</span>
+          <span class="btn-arrow">→</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <section class="cta-section">
+      <div class="section-label" style="justify-content:center;margin-bottom:24px">Start Your Journey</div>
+      <h2 class="cta-title">
+        Ready to Build<br>Something <em style="font-style:italic;color:var(--gold-light)">Gold?</em>
+      </h2>
+      <p class="cta-sub">Let's collaborate. Your vision, our expertise — extraordinary results await.</p>
+      <div class="cta-btns">
+        <a href="contact.html" class="btn btn-gold">
+          <span>Get In Touch</span>
+          <span class="btn-arrow">→</span>
+        </a>
+        <a href="payment.html" class="btn btn-outline">
+          <span>Book a Service</span>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="footer-root"></div>
+  <div id="chatbot-root"></div>
+
+  <script src="js/components.js"></script>
+  <script>
+    document.getElementById('preloader-root').innerHTML = renderPreloader();
+    document.getElementById('cursor-root').innerHTML = renderCursor();
+    document.getElementById('nav-root').innerHTML = renderNav('index.html');
+    document.getElementById('footer-root').innerHTML = renderFooter();
+    document.getElementById('chatbot-root').innerHTML = renderChatbot();
+  </script>
+  <script src="js/main.js"></script>
+</body>
+</html>

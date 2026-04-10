@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio — Makedagold Enterprise</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .page-hero {
+      min-height: 50vh; display: flex; align-items: flex-end;
+      padding: 0 5% 80px;
+      background: linear-gradient(160deg, var(--black) 30%, var(--black-mid) 70%, rgba(45,74,62,0.6) 100%);
+      position: relative; overflow: hidden;
+    }
+    .page-hero::after {
+      content: ''; position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23D4AF37' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .page-hero-content { position: relative; z-index: 1; }
+    .page-breadcrumb { font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin-bottom: 20px; display: flex; align-items: center; gap: 8px; }
+    .page-hero-title { font-family: var(--font-display); font-size: clamp(3rem, 6vw, 6rem); font-weight: 300; color: var(--nude-light); line-height: 1.05; }
+    .page-hero-title em { font-style: italic; color: var(--gold-light); }
+
+    /* FILTER */
+    .filter-bar {
+      display: flex; justify-content: center; gap: 4px;
+      padding: 40px 5%; flex-wrap: wrap;
+      background: var(--black);
+    }
+    .filter-btn {
+      padding: 10px 24px;
+      font-size: 0.65rem; font-weight: 500;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      background: transparent; border: 1px solid rgba(184,150,46,0.2);
+      color: rgba(245,237,227,0.5); cursor: pointer;
+      transition: var(--transition);
+    }
+    .filter-btn:hover, .filter-btn.active {
+      border-color: var(--gold); color: var(--gold-light);
+      background: rgba(184,150,46,0.08);
+    }
+
+    /* MASONRY GRID */
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      padding: 0 0 2px;
+      background: var(--black);
+    }
+    .portfolio-item {
+      position: relative; overflow: hidden; cursor: pointer;
+      background: var(--black-mid);
+    }
+    .portfolio-item:nth-child(3n+1) { grid-row: span 2; }
+    .portfolio-visual {
+      width: 100%; height: 100%; min-height: 300px;
+      position: relative; overflow: hidden;
+    }
+    .portfolio-visual img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.6s ease; min-height: 300px;
+    }
+    .portfolio-item:hover .portfolio-visual img { transform: scale(1.08); }
+    .portfolio-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(10,10,10,0.95) 0%, rgba(10,10,10,0.2) 50%, transparent 100%);
+      opacity: 0; transition: opacity 0.4s ease;
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 36px;
+    }
+    .portfolio-item:hover .portfolio-overlay { opacity: 1; }
+    .portfolio-tag {
+      font-size: 0.6rem; letter-spacing: 0.25em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 8px;
+    }
+    .portfolio-title {
+      font-family: var(--font-display); font-size: 1.4rem;
+      color: var(--nude-light); font-weight: 400;
+    }
+    .portfolio-view {
+      display: inline-flex; align-items: center; gap: 8px;
+      margin-top: 12px; font-size: 0.65rem;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--gold-light);
+    }
+
+    /* STATS */
+    .stats-band {
+      background: var(--gold); padding: 60px 5%;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
+    }
+    .stat-item { text-align: center; padding: 20px; border-right: 1px solid rgba(10,10,10,0.2); }
+    .stat-item:last-child { border-right: none; }
+    .stat-num { font-family: var(--font-display); font-size: 3.5rem; font-weight: 300; color: var(--black); line-height: 1; }
+    .stat-label { font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase; color: rgba(10,10,10,0.6); margin-top: 8px; }
+
+    /* CASE STUDY */
+    .case-study {
+      background: var(--black-soft);
+      display: grid; grid-template-columns: 1fr 1fr; min-height: 500px;
+    }
+    .case-visual {
+      background: linear-gradient(135deg, var(--green) 0%, var(--black) 100%);
+      position: relative; overflow: hidden;
+    }
+    .case-visual img { opacity: 0.7; width: 100%; height: 100%; object-fit: cover; }
+    .case-content { padding: 80px 60px; display: flex; flex-direction: column; justify-content: center; }
+    .case-label { font-size: 0.6rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+    .case-title { font-family: var(--font-display); font-size: 2.4rem; font-weight: 300; color: var(--nude-light); margin-bottom: 24px; line-height: 1.2; }
+    .case-desc { font-size: 0.88rem; line-height: 1.9; color: rgba(245,237,227,0.6); margin-bottom: 30px; }
+    .case-results { display: flex; gap: 40px; margin-bottom: 36px; }
+    .case-result-num { font-family: var(--font-display); font-size: 2rem; color: var(--gold-light); }
+    .case-result-label { font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(245,237,227,0.4); margin-top: 4px; }
+
+    @media (max-width: 1024px) {
+      .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
+      .portfolio-item:nth-child(3n+1) { grid-row: span 1; }
+      .case-study { grid-template-columns: 1fr; }
+      .stats-band { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .portfolio-grid { grid-template-columns: 1fr; }
+      .case-content { padding: 40px 30px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="preloader-root"></div>
+  <div id="cursor-root"></div>
+  <div id="nav-root"></div>
+
+  <main class="page-wrap" style="padding-top:0">
+
+    <div class="page-hero">
+      <div class="page-hero-content">
+        <div class="page-breadcrumb">
+          <a href="index.html">Home</a> <span>/</span> <span style="color:var(--nude-light)">Portfolio</span>
+        </div>
+        <h1 class="page-hero-title">
+          Work That<br>Speaks for <em>Itself.</em>
+        </h1>
+      </div>
+    </div>
+
+    <!-- FILTERS -->
+    <div class="filter-bar">
+      <button class="filter-btn active" data-filter="all">All Work</button>
+      <button class="filter-btn" data-filter="branding">Branding</button>
+      <button class="filter-btn" data-filter="interior">Interior</button>
+      <button class="filter-btn" data-filter="beauty">Beauty</button>
+      <button class="filter-btn" data-filter="fashion">Fashion</button>
+      <button class="filter-btn" data-filter="business">Business</button>
+    </div>
+
+    <!-- PORTFOLIO GRID -->
+    <div class="portfolio-grid">
+
+      <div class="portfolio-item" data-category="branding">
+        <div class="portfolio-visual">
+          <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=700&q=80" alt="Brand Identity" onerror="this.parentNode.style.background='linear-gradient(135deg,#2D4A3E,#1A1A1A)'">
+        </div>
+        <div class="portfolio-overlay">
+          <div class="portfolio-tag">Branding</div>
+          <div class="portfolio-title">Lumina Cosmetics — Brand Identity</div>
+          <div class="portfolio-view">View Project →</div>
+        </div>
+      </div>
+
+      <div class="portfolio-item" data-category="interior">
+        <div class="portfolio-visual">
+          <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=700&q=80" alt="Interior Design" onerror="this.parentNode.style.background='linear-gradient(135deg,#4A7C68,#0A0A0A)'">
+        </div>
+        <div class="portfolio-overlay">
+          <div class="portfolio-tag">Interior Design</div>
+          <div class="portfolio-title">Zenith Executive Suite — Abuja</div>
+          <div class="portfolio-view">View Project →</div>
+        </div>
+      </div>
+
+      <div class="portfolio-item" data-category="fashion">
+        <div class="portfolio-visual">
+          <img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=700&q=80" alt="Fashion" onerror="this.parentNode.style.background='linear-gradient(135deg,#2D4A3E,#0A0A0A)'">
+        </div>
+        <div class="portfolio-overlay">
+          <div class="portfolio-tag">Fashion Atelier</div>
+          <div class="portfolio-title">Autumn Collection 2024 — Couture</div>
+          <div class="portfolio-view">View Project →</div>
+        </div>
+      </div>
+
+      <div class="portfolio-item" data-category="beauty">
+        <div class="portfolio-visual">
+          <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=700&q=80" alt="Beauty" onerror="this.parentNode.style.background='linear-gradient(135deg,#C9A98A,#1A1A1A)'">
+        </div>
+        <div class="portfolio-overlay">
+          <div class="portfolio-tag">Beauty & Cosmetics</div>
+          <div class="portfolio-title">Glow Ritual Skincare Line</div>
+          <div class="portfolio-view">View Project →</div>
+        </div>
+      </div>
+
+      <div class="portfolio-item" data-category="branding">
+        <div class="portfolio-visual">
+          <img src="https://images.unsplash.com/photo-1600880292089-90a7e086ee0c?w=700&q=80" alt="Business Branding" onerror="this.parentNode.style.background='linear-gradient(135deg,#2C2C2C,#0A0A0A)'">
+        </div>
+        <div class="portfolio-overlay">
+          <div class="portfolio-tag">Business Branding</div>
+          <div class="portfolio-title">FinTech Startup Visual Identity</div>
+          <div class="portfolio-view">View Project →</div>
+        </div>
+      </div>
+
+      <div class="portfolio-item" data-category="interior">
+        <div class="portfolio-visual">
+          <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=700&q=80" alt="Resin Art" onerror="this.parentNode.style.background='linear-gradient(135deg,#3D6B5A,#0A0A0A)'">
+        </div>
+        <div class="portfolio-overlay">
+          <div class="portfolio-tag">Resin Art</div>
+          <div class="portfolio-title">Custom Epoxy Table Collection</div>
+          <div class="portfolio-view">View Project →</div>
+        </div>
+      </div>
+
+      <div class="portfolio-item" data-category="business">
+        <div class="portfolio-visual">
+          <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=700&q=80" alt="Business Solutions" onerror="this.parentNode.style.background='linear-gradient(135deg,#2D4A3E,#1A1A1A)'">
+        </div>
+        <div class="portfolio-overlay">
+          <div class="portfolio-tag">Business Solutions</div>
+          <div class="portfolio-title">Retail Chain Digital Transformation</div>
+          <div class="portfolio-view">View Project →</div>
+        </div>
+      </div>
+
+      <div class="portfolio-item" data-category="fashion">
+        <div class="portfolio-visual">
+          <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=700&q=80" alt="Fashion" onerror="this.parentNode.style.background='linear-gradient(135deg,#B8962E,#1A1A1A)'">
+        </div>
+        <div class="portfolio-overlay">
+          <div class="portfolio-tag">Fashion</div>
+          <div class="portfolio-title">Heritage Silk Wedding Collection</div>
+          <div class="portfolio-view">View Project →</div>
+        </div>
+      </div>
+
+      <div class="portfolio-item" data-category="branding">
+        <div class="portfolio-visual">
+          <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=700&q=80" alt="Food Brand" onerror="this.parentNode.style.background='linear-gradient(135deg,#8B2222,#1A1A1A)'">
+        </div>
+        <div class="portfolio-overlay">
+          <div class="portfolio-tag">Food Brand</div>
+          <div class="portfolio-title">Makedagold Tomato — Packaging Design</div>
+          <div class="portfolio-view">View Project →</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- STATS -->
+    <div class="stats-band">
+      <div class="stat-item reveal">
+        <div class="stat-num">500+</div>
+        <div class="stat-label">Projects Completed</div>
+      </div>
+      <div class="stat-item reveal">
+        <div class="stat-num">6</div>
+        <div class="stat-label">Industries Mastered</div>
+      </div>
+      <div class="stat-item reveal">
+        <div class="stat-num">98%</div>
+        <div class="stat-label">Client Satisfaction</div>
+      </div>
+      <div class="stat-item reveal">
+        <div class="stat-num">5★</div>
+        <div class="stat-label">Average Rating</div>
+      </div>
+    </div>
+
+    <!-- FEATURED CASE STUDY -->
+    <div class="case-study">
+      <div class="case-visual">
+        <img src="https://images.unsplash.com/photo-1573497491208-6b1acb260507?w=800&q=80" alt="Case Study" onerror="this.parentNode.style.background='linear-gradient(135deg,#2D4A3E,#0A0A0A)'">
+      </div>
+      <div class="case-content reveal-right">
+        <div class="case-label">Featured Case Study</div>
+        <h3 class="case-title">Transforming a Local Startup into a Premium Brand</h3>
+        <p class="case-desc">
+          A Nigerian fashion startup approached us with no brand identity, inconsistent visuals, and zero digital presence. Within 90 days, we delivered a complete brand overhaul — identity system, website, social strategy, and launch campaign — that resulted in measurable growth.
+        </p>
+        <div class="case-results">
+          <div>
+            <div class="case-result-num">340%</div>
+            <div class="case-result-label">Brand Awareness</div>
+          </div>
+          <div>
+            <div class="case-result-num">12×</div>
+            <div class="case-result-label">Social Following</div>
+          </div>
+          <div>
+            <div class="case-result-num">₦8M</div>
+            <div class="case-result-label">Revenue in Month 1</div>
+          </div>
+        </div>
+        <a href="contact.html" class="btn btn-gold">
+          <span>Start Your Transformation</span><span class="btn-arrow">→</span>
+        </a>
+      </div>
+    </div>
+
+  </main>
+
+  <div id="footer-root"></div>
+  <div id="chatbot-root"></div>
+  <script src="js/components.js"></script>
+  <script>
+    document.getElementById('preloader-root').innerHTML = renderPreloader();
+    document.getElementById('cursor-root').innerHTML = renderCursor();
+    document.getElementById('nav-root').innerHTML = renderNav('portfolio.html');
+    document.getElementById('footer-root').innerHTML = renderFooter();
+    document.getElementById('chatbot-root').innerHTML = renderChatbot();
+  </script>
+  <script src="js/main.js"></script>
+  <script>
+    // FILTER LOGIC
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const portfolioItems = document.querySelectorAll('.portfolio-item');
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        portfolioItems.forEach(item => {
+          item.style.display = (filter === 'all' || item.dataset.category === filter) ? 'block' : 'none';
+        });
+      });
+    });
+  </script>
+</body>
+</html>

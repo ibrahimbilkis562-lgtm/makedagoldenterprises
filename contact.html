@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — Makedagold Enterprise</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .page-hero {
+      min-height: 45vh; display: flex; align-items: flex-end;
+      padding: 0 5% 80px;
+      background: linear-gradient(135deg, var(--black-mid) 0%, var(--black) 50%, var(--green) 100%);
+      position: relative; overflow: hidden;
+    }
+    .page-hero-content { position: relative; z-index: 1; }
+    .page-breadcrumb { font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin-bottom: 20px; display: flex; align-items: center; gap: 8px; }
+    .page-hero-title { font-family: var(--font-display); font-size: clamp(3rem, 6vw, 6rem); font-weight: 300; color: var(--nude-light); line-height: 1.05; }
+    .page-hero-title em { font-style: italic; color: var(--gold-light); }
+
+    /* CONTACT LAYOUT */
+    .contact-layout {
+      display: grid; grid-template-columns: 1fr 1.4fr; gap: 0; min-height: 700px;
+    }
+    .contact-info {
+      background: var(--black-soft); padding: 80px 60px;
+      border-right: 1px solid rgba(184,150,46,0.1);
+    }
+    .contact-form-wrap {
+      background: var(--black); padding: 80px 60px;
+    }
+
+    /* INFO CARDS */
+    .info-items { display: flex; flex-direction: column; gap: 32px; margin-top: 48px; }
+    .info-item { display: flex; gap: 20px; align-items: flex-start; }
+    .info-icon {
+      width: 48px; height: 48px; border: 1px solid rgba(184,150,46,0.3);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; flex-shrink: 0; color: var(--gold);
+    }
+    .info-label { font-size: 0.6rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+    .info-value { font-size: 0.9rem; color: var(--nude-light); line-height: 1.6; }
+    .info-value a { color: var(--nude-light); transition: var(--transition); }
+    .info-value a:hover { color: var(--gold-light); }
+    .hours-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 40px; }
+    .hours-row { font-size: 0.78rem; color: rgba(245,237,227,0.55); padding: 8px 0; border-bottom: 1px solid rgba(184,150,46,0.1); }
+    .hours-row span { color: var(--gold-light); }
+
+    /* FORM */
+    .contact-form { display: flex; flex-direction: column; gap: 24px; margin-top: 48px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { display: flex; flex-direction: column; gap: 8px; }
+    .form-label { font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); }
+    .form-input {
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(184,150,46,0.2);
+      padding: 16px 20px; color: var(--nude-light);
+      font-family: var(--font-body); font-size: 0.88rem;
+      outline: none; transition: var(--transition);
+      width: 100%;
+    }
+    .form-input:focus { border-color: var(--gold); background: rgba(184,150,46,0.05); }
+    .form-input::placeholder { color: rgba(245,237,227,0.25); }
+    select.form-input { cursor: pointer; appearance: none; }
+    textarea.form-input { resize: vertical; min-height: 140px; }
+    .form-submit {
+      margin-top: 8px; align-self: flex-start;
+    }
+    .form-note { font-size: 0.72rem; color: rgba(245,237,227,0.35); margin-top: 8px; }
+    .success-msg {
+      display: none; padding: 20px 24px;
+      background: rgba(45,74,62,0.4);
+      border: 1px solid rgba(184,150,46,0.3);
+      color: var(--gold-light); font-size: 0.88rem;
+      line-height: 1.6;
+    }
+
+    /* MAP PLACEHOLDER */
+    .map-section {
+      background: var(--black-soft); height: 400px; position: relative;
+      overflow: hidden; display: flex; align-items: center; justify-content: center;
+    }
+    .map-placeholder {
+      text-align: center; z-index: 1;
+    }
+    .map-pin { font-size: 3rem; margin-bottom: 16px; }
+    .map-address { font-family: var(--font-display); font-size: 1.2rem; color: var(--nude-light); }
+    .map-sub { font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-top: 8px; }
+    .map-bg {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, var(--black) 0%, var(--green) 50%, var(--black-mid) 100%);
+      opacity: 0.6;
+    }
+    .map-grid {
+      position: absolute; inset: 0; opacity: 0.06;
+      background-image:
+        repeating-linear-gradient(0deg, transparent, transparent 50px, var(--gold-light) 50px, var(--gold-light) 51px),
+        repeating-linear-gradient(90deg, transparent, transparent 50px, var(--gold-light) 50px, var(--gold-light) 51px);
+    }
+
+    @media (max-width: 1024px) {
+      .contact-layout { grid-template-columns: 1fr; }
+      .contact-info { border-right: none; border-bottom: 1px solid rgba(184,150,46,0.1); }
+    }
+    @media (max-width: 768px) {
+      .contact-info, .contact-form-wrap { padding: 50px 30px; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div id="preloader-root"></div>
+  <div id="cursor-root"></div>
+  <div id="nav-root"></div>
+
+  <main class="page-wrap" style="padding-top:0">
+
+    <div class="page-hero">
+      <div class="page-hero-content">
+        <div class="page-breadcrumb">
+          <a href="index.html">Home</a> <span>/</span> <span style="color:var(--nude-light)">Contact</span>
+        </div>
+        <h1 class="page-hero-title">
+          Let's Create<br>Something <em>Gold.</em>
+        </h1>
+      </div>
+    </div>
+
+    <div class="contact-layout">
+
+      <!-- INFO SIDE -->
+      <div class="contact-info">
+        <div class="reveal-left">
+          <div class="section-label">Get In Touch</div>
+          <h2 class="section-title" style="font-size:2.4rem">
+            We'd Love to<br>Hear from <em>You</em>
+          </h2>
+          <div class="divider"></div>
+          <p style="font-size:0.85rem;line-height:1.9;color:rgba(245,237,227,0.55)">
+            Whether you're ready to start a project, need a consultation, or simply want to know more about what we do — our team is here for you.
+          </p>
+        </div>
+
+        <div class="info-items">
+          <div class="info-item reveal-left">
+            <div class="info-icon">📍</div>
+            <div>
+              <div class="info-label">Visit Us</div>
+              <div class="info-value">No. 10 Hilltop Road<br>Karu FHA, Abuja, Nigeria</div>
+            </div>
+          </div>
+          <div class="info-item reveal-left">
+            <div class="info-icon">📞</div>
+            <div>
+              <div class="info-label">Call Us</div>
+              <div class="info-value">
+                <a href="tel:+2347031336476">+234 703 133 6476</a>
+              </div>
+            </div>
+          </div>
+          <div class="info-item reveal-left">
+            <div class="info-icon">✉</div>
+            <div>
+              <div class="info-label">Email Us</div>
+              <div class="info-value">
+                <a href="mailto:makedagoldent@gmail.com">makedagoldent@gmail.com</a>
+              </div>
+            </div>
+          </div>
+          <div class="info-item reveal-left">
+            <div class="info-icon">💬</div>
+            <div>
+              <div class="info-label">WhatsApp</div>
+              <div class="info-value">
+                <a href="https://wa.me/2347031336476">+234 703 133 6476</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hours-grid reveal-left" style="margin-top:40px">
+          <div style="font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:12px;grid-column:span 2">Office Hours</div>
+          <div class="hours-row">Monday – Friday <span>9am – 6pm</span></div>
+          <div class="hours-row">Saturday <span>10am – 4pm</span></div>
+          <div class="hours-row">Sunday <span>Closed</span></div>
+        </div>
+      </div>
+
+      <!-- FORM SIDE -->
+      <div class="contact-form-wrap">
+        <div class="reveal-right">
+          <div class="section-label">Send a Message</div>
+          <h2 class="section-title" style="font-size:2.4rem">
+            Start a <em>Conversation</em>
+          </h2>
+          <div class="divider"></div>
+        </div>
+
+        <form class="contact-form reveal" id="contactForm" onsubmit="handleSubmit(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">First Name *</label>
+              <input type="text" class="form-input" placeholder="Your first name" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Last Name *</label>
+              <input type="text" class="form-input" placeholder="Your last name" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Email Address *</label>
+              <input type="email" class="form-input" placeholder="your@email.com" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Phone Number</label>
+              <input type="tel" class="form-input" placeholder="+234 xxx xxx xxxx">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Service of Interest *</label>
+            <select class="form-input" required>
+              <option value="" disabled selected>Select a service</option>
+              <option>Creative Design & Branding</option>
+              <option>Business Solutions & Consulting</option>
+              <option>Interior Design & Resin Art</option>
+              <option>Beauty & Cosmetics</option>
+              <option>Fashion & Atelier</option>
+              <option>Tomato Paste Manufacturing</option>
+              <option>Multiple Services</option>
+              <option>General Enquiry</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Budget Range</label>
+            <select class="form-input">
+              <option value="" disabled selected>Select a range</option>
+              <option>₦50,000 – ₦150,000</option>
+              <option>₦150,000 – ₦450,000</option>
+              <option>₦450,000 – ₦1,000,000</option>
+              <option>₦1,000,000+</option>
+              <option>Custom / Enterprise</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Your Message *</label>
+            <textarea class="form-input" placeholder="Tell us about your project, vision, and goals…" required></textarea>
+          </div>
+          <div>
+            <button type="submit" class="btn btn-gold form-submit">
+              <span>Send Message</span>
+              <span class="btn-arrow">→</span>
+            </button>
+            <p class="form-note">We respond within 24 hours on business days.</p>
+          </div>
+          <div class="success-msg" id="successMsg">
+            ✦ Thank you for reaching out. Your message has been received and a member of our team will be in touch within 24 hours. We look forward to crafting something extraordinary with you.
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- MAP -->
+    <div class="map-section">
+      <div class="map-bg"></div>
+      <div class="map-grid"></div>
+      <div class="map-placeholder">
+        <div class="map-pin">📍</div>
+        <div class="map-address">No. 10 Hilltop Road, Karu FHA</div>
+        <div class="map-sub">Abuja, Federal Capital Territory, Nigeria</div>
+        <a href="https://maps.google.com/?q=Karu+FHA+Abuja+Nigeria" target="_blank" class="btn btn-outline" style="margin-top:24px">
+          <span>Open in Google Maps</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- FAQ STRIP -->
+    <section style="background:var(--black-soft);padding:80px 5%">
+      <div class="section-label reveal">Before You Write</div>
+      <h2 class="section-title reveal">Frequently Asked <em>Questions</em></h2>
+      <div style="margin-top:50px;display:grid;grid-template-columns:1fr 1fr;gap:24px" class="stagger">
+        <div class="reveal" style="padding:32px;background:var(--black);border-left:2px solid var(--gold)">
+          <h4 style="font-family:var(--font-display);font-size:1.1rem;color:var(--nude-light);margin-bottom:12px">How quickly can you start my project?</h4>
+          <p style="font-size:0.82rem;line-height:1.8;color:rgba(245,237,227,0.55)">We typically onboard new clients within 3–5 business days of initial consultation and deposit confirmation.</p>
+        </div>
+        <div class="reveal" style="padding:32px;background:var(--black);border-left:2px solid var(--gold)">
+          <h4 style="font-family:var(--font-display);font-size:1.1rem;color:var(--nude-light);margin-bottom:12px">Do you work with international clients?</h4>
+          <p style="font-size:0.82rem;line-height:1.8;color:rgba(245,237,227,0.55)">Absolutely. We serve clients across Africa and internationally. Most of our work is deliverable remotely.</p>
+        </div>
+        <div class="reveal" style="padding:32px;background:var(--black);border-left:2px solid var(--gold)">
+          <h4 style="font-family:var(--font-display);font-size:1.1rem;color:var(--nude-light);margin-bottom:12px">What's the minimum project size?</h4>
+          <p style="font-size:0.82rem;line-height:1.8;color:rgba(245,237,227,0.55)">Our Essentials package starts from ₦150,000. However, every project is unique — contact us for a custom quote.</p>
+        </div>
+        <div class="reveal" style="padding:32px;background:var(--black);border-left:2px solid var(--gold)">
+          <h4 style="font-family:var(--font-display);font-size:1.1rem;color:var(--nude-light);margin-bottom:12px">How do I pay for services?</h4>
+          <p style="font-size:0.82rem;line-height:1.8;color:rgba(245,237,227,0.55)">We accept bank transfers, Paystack, Flutterwave, and major cards. A deposit is required to begin. See our <a href="payment.html" style="color:var(--gold-light)">payment page</a>.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="footer-root"></div>
+  <div id="chatbot-root"></div>
+  <script src="js/components.js"></script>
+  <script>
+    document.getElementById('preloader-root').innerHTML = renderPreloader();
+    document.getElementById('cursor-root').innerHTML = renderCursor();
+    document.getElementById('nav-root').innerHTML = renderNav('contact.html');
+    document.getElementById('footer-root').innerHTML = renderFooter();
+    document.getElementById('chatbot-root').innerHTML = renderChatbot();
+  </script>
+  <script src="js/main.js"></script>
+  <script>
+    function handleSubmit(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('[type="submit"]');
+      btn.innerHTML = '<span>Sending…</span>';
+      btn.disabled = true;
+      setTimeout(() => {
+        document.getElementById('successMsg').style.display = 'block';
+        e.target.reset();
+        btn.innerHTML = '<span>Message Sent ✓</span>';
+      }, 1500);
+    }
+  </script>
+</body>
+</html>
